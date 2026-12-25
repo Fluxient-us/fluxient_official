@@ -36,15 +36,18 @@ export function CopyEmailButton({
     <button
       type="button"
       onClick={() => void handleCopy()}
-      aria-label={`Copy email address ${email}`}
-      className={`inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-sm font-mono transition-colors cursor-pointer ${baseStyle} ${className}`}
+      aria-label={copied ? 'Email address copied' : `Copy email address ${email}`}
+      className={`inline-flex items-center justify-center gap-2 rounded-full border px-5 py-3 text-sm font-mono transition-colors cursor-pointer ${baseStyle} ${className}`}
     >
       {copied ? (
         <Check size={15} className="text-teal shrink-0" aria-hidden="true" />
       ) : (
         <Copy size={15} className="opacity-75 shrink-0" aria-hidden="true" />
       )}
-      <span>{copied ? 'Copied address' : email}</span>
+      <span>{copied ? 'Copied to clipboard' : email}</span>
+      <span className="sr-only" aria-live="polite">
+        {copied ? 'Email address copied to clipboard' : ''}
+      </span>
     </button>
   );
 }

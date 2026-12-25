@@ -2,24 +2,21 @@
 
 import { useEffect, useRef, useState, type ReactNode, type CSSProperties } from 'react';
 
-type Variant = 'fade-up' | 'fade-left' | 'fade-right' | 'scale' | 'fade';
+type Variant = 'fade-up' | 'fade' | 'scale';
 
-const VARIANT_INITIAL: Record<Variant, string> = {
+const VARIANT_HIDDEN: Record<Variant, string> = {
   'fade-up': 'opacity-0 translate-y-4',
-  'fade-left': 'opacity-0 -translate-x-4',
-  'fade-right': 'opacity-0 translate-x-4',
-  scale: 'opacity-0 scale-95',
   fade: 'opacity-0',
+  scale: 'opacity-0 scale-[0.98]',
 };
 
-const VARIANT_FINAL: Record<Variant, string> = {
-  'fade-up': 'opacity-100 translate-y-0',
-  'fade-left': 'opacity-100 translate-x-0',
-  'fade-right': 'opacity-100 translate-x-0',
-  scale: 'opacity-100 scale-100',
-  fade: 'opacity-100',
-};
-
+/**
+ * Scroll-reveal wrapper with progressive enhancement:
+ * - Server HTML is always fully visible (no blank page without JS / before hydration).
+ * - Elements already in the viewport on mount are left alone (no flash).
+ * - Only elements below the fold are hidden, then revealed on intersection.
+ * - Honors prefers-reduced-motion by never hiding anything.
+ */
 export function AnimateIn({
   children,
   variant = 'fade-up',
@@ -36,45 +33,45 @@ export function AnimateIn({
   style?: CSSProperties;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const [seen, setSeen] = useState(false);
+  const [phase, setPhase] = useState<'idle' | 'hidden' | 'shown'>('idle');
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (el.getBoundingClientRect().top < window.innerHeight) return;
 
-    if (
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ) {
-      const id = window.requestAnimationFrame(() => setSeen(true));
-      return () => window.cancelAnimationFrame(id);
-    }
-
+    const raf = window.requestAnimationFrame(() => setPhase('hidden'));
     const obs = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setSeen(true);
+          setPhase('shown');
           obs.disconnect();
         }
       },
       { threshold: 0.12, rootMargin: '0px 0px -6% 0px' }
     );
     obs.observe(el);
-    return () => obs.disconnect();
+    return () => {
+      window.cancelAnimationFrame(raf);
+      obs.disconnect();
+    };
   }, []);
 
-  const cls = `transition-all ease-out ${
-    seen ? VARIANT_FINAL[variant] : VARIANT_INITIAL[variant]
-  } ${className}`;
+  const stateClass =
+    phase === 'hidden'
+      ? VARIANT_HIDDEN[variant]
+      : phase === 'shown'
+        ? 'opacity-100 translate-y-0 scale-100 transition-[opacity,translate,scale] ease-out'
+        : '';
 
-  const merged: CSSProperties = {
-    transitionDuration: `${duration}ms`,
-    transitionDelay: `${delay}ms`,
-    ...style,
-  };
+  const merged: CSSProperties =
+    phase === 'shown'
+      ? { transitionDuration: `${duration}ms`, transitionDelay: `${delay}ms`, ...style }
+      : { ...style };
 
   return (
-    <div ref={ref} className={cls} style={merged}>
+    <div ref={ref} className={`${stateClass} ${className}`.trim()} style={merged}>
       {children}
     </div>
   );

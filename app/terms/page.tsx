@@ -60,7 +60,7 @@ export default function TermsPage() {
     <div className="bg-page text-ink min-h-screen flex flex-col">
       <SiteHeader />
 
-      <main className="flex-1 pt-28 pb-20 px-6">
+      <main id="main" className="flex-1 pt-28 pb-20 px-6">
         <div className="max-w-[760px] mx-auto">
           <Link
             href="/"
