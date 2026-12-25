@@ -1,26 +1,103 @@
 @import "tailwindcss";
 
+/* ── Fluxient Light-First Brand Tokens ──
+   Derived directly from the official Fluxient mark:
+   - Deep Navy (#0B1B2B)
+   - Brand Teal (#12B5A6) + accessible text shade (#0C857A)
+   - Crisp Cool Surfaces (#FFFFFF / #F2F6FA)
+   - Slate Secondary (#4A5563) */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --page: #ffffff;
+  --sunken: #f2f6fa;
+  --card: #ffffff;
+  --hover: #ecf2f8;
+
+  --navy: #0b1b2b;
+  --navy-hover: #142c44;
+  --navy-surface: #10253a;
+  --navy-line: #1e3852;
+
+  --ink: #0b1b2b;
+  --ink-hover: #142c44;
+  --on-ink: #ffffff;
+  --ink-2: #2b3c4e;
+  --ink-3: #4a5563;
+  --ink-4: #64748b;
+  --muted: #5c6c7d;
+
+  --faint: #bcc9d6;
+  --line: #e2e8f0;
+  --line-strong: #cbd5e1;
+
+  --teal: #12b5a6;
+  --teal-strong: #0c857a;
+  --teal-soft: #e7f8f6;
+
+  --background: var(--page);
+  --foreground: var(--ink);
+  color-scheme: light;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-page: var(--page);
+  --color-sunken: var(--sunken);
+  --color-card: var(--card);
+  --color-hover: var(--hover);
+
+  --color-navy: var(--navy);
+  --color-navy-hover: var(--navy-hover);
+  --color-navy-surface: var(--navy-surface);
+  --color-navy-line: var(--navy-line);
+
+  --color-ink: var(--ink);
+  --color-ink-hover: var(--ink-hover);
+  --color-on-ink: var(--on-ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-ink-4: var(--ink-4);
+  --color-muted: var(--muted);
+
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+
+  --color-teal: var(--teal);
+  --color-teal-strong: var(--teal-strong);
+  --color-teal-soft: var(--teal-soft);
+
+  --font-sans: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: var(--font-geist-mono), "SF Mono", "Fira Code", monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: rgba(18, 181, 166, 0.18);
+  color: #0b1b2b;
+}
+
+/* Subtle architectural grid backdrop for light surfaces */
+.bg-tech-grid {
+  background-image:
+    linear-gradient(to right, rgba(11, 27, 43, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 27, 43, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

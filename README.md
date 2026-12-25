@@ -1,36 +1,33 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Fluxient Official Website
 
-## Getting Started
+Official single-page website for **Fluxient Inc.** (`https://fluxient.us`), presenting Fluxient's model-agnostic continual-learning memory architecture and native on-device multimodal inference runtime.
 
-First, run the development server:
+## Stack
+
+- **Framework**: Next.js 16 (App Router, Cache Components, Partial Prefetching)
+- **Styling**: Tailwind CSS v4 (Light-first Fluxient brand design tokens)
+- **Typography**: Geist Sans & Geist Mono
+
+## Routes
+
+- `/` — One-page overview (Hero & Dual-Core Architecture Panel, Core Capabilities, Frozen-Weight Memory Architecture, Heterogeneous Silicon Benchmarks, Commercial Deployment Offerings, Contact CTA)
+- `/privacy` — Privacy Policy
+- `/terms` — Terms of Use
+- `/opengraph-image` — Generated OpenGraph social card
+- `/robots.txt` & `/sitemap.xml` — Search engine metadata
+
+## Development
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run lint
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Optional public environment variables (defaults to `https://fluxient.us`, `contact@fluxient.us`, and `https://github.com/Fluxient-us`):
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+NEXT_PUBLIC_SITE_URL=https://fluxient.us
+NEXT_PUBLIC_CONTACT_EMAIL=contact@fluxient.us
+NEXT_PUBLIC_GITHUB_URL=https://github.com/Fluxient-us
+```
