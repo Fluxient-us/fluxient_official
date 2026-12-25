@@ -26,7 +26,7 @@ const CAPABILITY_PILLARS = [
   {
     title: 'Continual Memory for Any Model',
     description:
-      'Runs in the cloud, on-prem, or on-device alongside OpenAI, Claude, Qwen, Gemma, or private models. Keeps evolving context across sessions, overrides stale facts instantly, and survives model swaps.',
+      'Runs in the cloud, on-prem, or on-device alongside Qwen3.5, Qwen3.8, Gemma4, or private models. Keeps evolving context across sessions, overrides stale facts instantly, and survives model swaps.',
     meta: 'Cloud API · Docker · 12–17 MB on-device',
     icon: Database,
   },
@@ -192,7 +192,7 @@ const COMMERCIAL_SOLUTIONS = [
     summary:
       'Give existing cloud or private LLM applications persistent, self-correcting user and operational memory—without changing your model provider.',
     points: [
-      'Plugs into OpenAI, Claude, Qwen, Gemma, or private endpoints',
+      'Plugs into Qwen3.5, Qwen3.8, Gemma4, or private endpoints',
       'Sub-millisecond CPU writes, zero external LLM token overhead',
       'Portable hot snapshots + encrypted cold stores survive model migrations',
       '7-day blinded POC on your live multi-session workloads',
@@ -342,7 +342,7 @@ export default function FluxientHomePage() {
               >
                 <div>
                   <dt className="text-xs text-muted mb-1">Works with</dt>
-                  <dd className="text-sm font-medium text-ink">OpenAI · Claude · Qwen · Gemma</dd>
+                  <dd className="text-sm font-medium text-ink">Qwen3.5 · Qwen3.8 · Gemma4</dd>
                 </div>
                 <div>
                   <dt className="text-xs text-muted mb-1">Base model weights</dt>
